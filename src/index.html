@@ -351,8 +351,9 @@ function frame() {
       flip = six.up === "right" ? 1 : 0; swingAt = now;
       if (meme?.id === "67") { note(flip ? 587 : 392, .16); note(flip ? 98 : 73, .2, .5, "sine"); burst(3) } else if (!meme && six.p > .3) note(flip ? 440 : 330, .06, .08);
     }
+    // one meme can end and the next begin in the same moment, so clear the old one first
+    if (state.ended || state.started) { hideOwn(); hideClip(); bits.length = 0 }
     if (state.started) { startedAt = now; at.l = at.r = null; snapAt = now + 700; showOwn(meme.id); if (!own) showClip(meme.id); if (own?.tagName !== "VIDEO") shout(meme); if (meme.id === "67") burst(14) }
-    if (state.ended) { hideOwn(); hideClip(); bits.length = 0 }
     $("near").textContent = meme ? meme.name : near ? near.meme.name : "Act out a meme"; $("fill").style.width = (meme ? 100 : near ? near.p * 100 : 0) + "%";
     hint(meme ? "" : near?.meme.id === "drake" && near.p >= .5 ? "Now point for yes" : person.body || person.hands.length ? "" : "Step into view");
   }
