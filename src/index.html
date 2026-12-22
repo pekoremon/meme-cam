@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Meme camera</title>
-<meta name="claude:search" content="A webcam toy that recognises the 6-7 (six seven) meme move. The person starts the camera, moves both hands up and down in turn, and giant bouncing 6 and 7 numbers land on their hands with sound. It takes photos of the moment and can show the person's own meme picture or clip. Bold orange cartoon look.">
+<meta name="claude:search" content="A webcam toy that recognises 18 meme moves, such as 6-7 (six seven), Absolute cinema, the dab, T-pose, Drake no / yes and Roll Safe. The person starts the camera, acts out a move, and the meme lands on the picture with a caption, cartoon and sound. It takes photos, lists every move with an animated cartoon, and can show the person's own pictures. Bold orange cartoon look.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@500;700&display=swap">
 <style>
 :root{--bg:#f2661b;--ink:#17110d;--paper:#fff;--six:#ffd21f;--seven:#38b6ff;color-scheme:light}
@@ -22,26 +22,39 @@ button:focus-visible,label.btn:focus-within{outline:3px solid var(--paper);outli
 button:disabled{opacity:.6;cursor:default}
 #start{font-size:20px;min-height:58px;padding:0 30px;background:var(--ink);color:#fff}#start:hover:enabled{background:#3a2a20}
 #msg{min-height:1.5em;font-weight:700}
-#view{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--ink)}
-#own{position:absolute;left:50%;top:42%;max-width:46%;max-height:62%;transform:translate(-50%,-50%);border:6px solid #fff;border-radius:14px;box-shadow:0 8px 0 rgba(23,17,13,.55)}
+#view{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--ink)}
+#own{position:absolute;left:3%;top:10%;max-width:34%;max-height:60%;border:6px solid #fff;border-radius:14px;box-shadow:0 8px 0 rgba(23,17,13,.55)}
 #hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:700;text-align:center;width:max-content;max-width:calc(100% - 24px)}
-#shots{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+#shots{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px}
 #shots button{padding:4px;min-height:0;border-radius:8px;overflow:hidden}
 #shots img{display:block;width:clamp(64px,11vw,120px);border-radius:3px}
 #bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px}
-#meter{display:flex;gap:6px;margin-right:auto}
-#meter i{width:34px;height:34px;border:3px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:400 16px/1 "Bowlby One",Impact,sans-serif;color:transparent}
-#meter i.on{color:var(--ink);background:var(--six)}#meter i.on:nth-child(even){background:var(--seven)}
+#meter{margin-right:auto;width:min(260px,100%);font-weight:700}
+#meter div{height:14px;border:3px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--paper);margin-top:4px}
+#meter i{display:block;height:100%;width:0;background:var(--six)}
+#row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+dialog{border:0;padding:0;width:min(1120px,100vw);max-width:none;height:min(900px,100dvh);max-height:none;background:var(--bg);color:var(--ink);border-radius:16px}
+dialog::backdrop{background:rgba(23,17,13,.7)}
+dialog header{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:3px solid var(--ink)}
+dialog h2{font:400 26px/1.1 "Bowlby One",Impact,sans-serif;margin:0 auto 0 0}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;padding:16px 18px 24px}
+#cards article{background:var(--paper);border:3px solid var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+#cards svg{width:100%;height:170px;display:block}
+#cards .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+#cards h3{font:700 18px/1.2 Rubik,system-ui,sans-serif;margin:0}#cards p{margin:0 0 auto;font-size:15px}
+#cards .off svg{filter:grayscale(1);opacity:.45}
+#cards .q{display:flex;flex-wrap:wrap;gap:8px}#cards button,#cards .btn{font-size:14px;padding:0 12px}
+#cards [aria-pressed=true]{background:var(--ink);color:#fff}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
-@media(max-width:600px){#bar button,#bar .btn{padding:0 11px;font-size:14px}#meter i{width:26px;height:26px;font-size:13px}#shots button:nth-child(n+3){display:none}}
+@media(max-width:600px){#bar button,#bar .btn{padding:0 11px;font-size:14px}#shots button:nth-child(n+3){display:none}}
 @media(prefers-reduced-motion:reduce){#demo g{animation:none!important}}
 </style></head><body>
 <main id="stage">
   <section id="intro">
     <h1>Meme camera</h1>
     <svg id="demo" viewBox="0 0 620 330" role="img" aria-label="Two hands, one up with a 6 and one down with a 7, swapping places"></svg>
-    <p>Hold both hands in view and move them up and down in turn, like you are weighing two things. Keep the beat and the 6-7 lands.</p>
-    <button id="start">Start camera</button>
+    <p>Act out a meme and it lands on you. Start with 6-7: one hand up, one hand down, and keep swapping. There are 17 more to find.</p>
+    <div id="row"><button id="start">Start camera</button><button id="all" style="min-height:58px">See all 18 moves</button></div>
     <div id="msg" role="status">Video stays on this computer. Nothing is uploaded.</div>
   </section>
   <canvas id="view" hidden></canvas>
@@ -49,13 +62,16 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
   <div id="shots"></div>
 </main>
 <footer id="bar" hidden>
-  <div id="meter" aria-label="Swings in a row"><i>6</i><i>7</i><i>6</i><i>7</i></div>
-  <label class="btn" id="pick"><span id="pickText">Use my own meme</span><input type="file" id="file" accept="image/*,video/*"></label>
-  <button id="clear" hidden>Remove mine</button>
+  <div id="meter"><span id="near">Act out a meme</span><div><i id="fill"></i></div></div>
+  <button id="all2">All moves</button>
   <button id="sound" aria-pressed="true">Sound on</button>
   <button id="stop">Stop camera</button>
 </footer>
+<dialog id="list" aria-labelledby="listT"><header><h2 id="listT">All moves</h2><button id="close">Close</button></header><div id="cards"></div></dialog>
+<script src="features.js"></script>
 <script src="detector.js"></script>
+<script src="figures.js"></script>
+<script src="memes.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -90,19 +106,24 @@ async function bytes(name, onBytes) {
 }
 const blobUrl = (b, type) => URL.createObjectURL(new Blob([b], { type }));
 
-let tracker;
-async function loadTracker() {
-  if (tracker) return tracker;
-  const got = {}, show = k => n => { got[k] = n; say(`Loading hand tracking, ${((got.a || 0) + (got.b || 0)) / 1e6 | 0} of 22 MB`) };
-  const [model, wasm] = await Promise.all([bytes("hand_landmarker.task", show("a")), bytes("vision_wasm_internal.wasm", show("b"))]);
+let track;
+async function loadTrackers() {
+  if (track) return track;
+  const got = {}, load = n => bytes(n, k => { got[n] = k; say(`Loading tracking, ${Object.values(got).reduce((a, b) => a + b, 0) / 1e6 | 0} of 31 MB`) });
+  const [hand, pose, face, wasm] = await Promise.all(["hand_landmarker.task", "pose_landmarker_lite.task", "face_landmarker.task", "vision_wasm_internal.wasm"].map(load));
   const local = async n => packed() ? blobUrl(await bytes(n), "text/javascript") : new URL(n, document.baseURI).href;
-  const { HandLandmarker } = await import(await local("vision_bundle.mjs"));
+  const { HandLandmarker, PoseLandmarker, FaceLandmarker } = await import(await local("vision_bundle.mjs"));
   const fileset = { wasmLoaderPath: await local("vision_wasm_internal.js"), wasmBinaryPath: blobUrl(wasm, "application/wasm") };
-  const make = delegate => HandLandmarker.createFromOptions(fileset, {
-    baseOptions: { modelAssetBuffer: model.slice(), delegate }, runningMode: "VIDEO", numHands: 2,
-    minHandDetectionConfidence: .4, minHandPresenceConfidence: .4, minTrackingConfidence: .4 });
-  try { tracker = await make("GPU") } catch (e) { console.warn("GPU tracking unavailable, using CPU", e); tracker = await make("CPU") }
-  return tracker;
+  const make = async (Task, model, options) => {
+    const go = delegate => Task.createFromOptions(fileset, { baseOptions: { modelAssetBuffer: model.slice(), delegate }, runningMode: "VIDEO", ...options });
+    try { return await go("GPU") } catch (e) { console.warn("GPU tracking unavailable, using CPU", e); return go("CPU") }
+  };
+  say("Starting tracking");
+  return track = {
+    hands: await make(HandLandmarker, hand, { numHands: 2, minHandDetectionConfidence: .4, minHandPresenceConfidence: .4, minTrackingConfidence: .4 }),
+    pose: await make(PoseLandmarker, pose, { numPoses: 1 }),
+    face: await make(FaceLandmarker, face, { numFaces: 1, outputFaceBlendshapes: true }),
+  };
 }
 
 /* ---- sound ---- */
@@ -114,52 +135,87 @@ function note(freq, len, vol = .25, type = "square", slide = 1) {
   g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
   o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len);
 }
-function shout() {
+function shout(meme) {
   note(150, .5, .7, "sine", .25);
+  if (meme.id !== "67") [392, 494, 587].forEach((f, i) => setTimeout(note, i * 90, f, .16, .15));
   if (!soundOn || !window.speechSynthesis) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance("six, seven!"); u.lang = "en-US"; u.rate = 1.15; u.pitch = 1.3; speechSynthesis.speak(u);
+  const u = new SpeechSynthesisUtterance(meme.say || meme.cap.toLowerCase()); u.lang = "en-US"; u.rate = 1.1; u.pitch = 1.2; speechSynthesis.speak(u);
 }
 
-/* ---- the person's own meme, remembered in this browser ---- */
-let own = null;
+/* ---- the person's own pictures, one per meme, remembered in this browser ---- */
+let own = null; const mine = new Map(), key = id => id === "67" ? "six-seven" : id;
 const idb = fn => new Promise((ok, no) => { const q = indexedDB.open("meme-camera", 1); q.onupgradeneeded = () => q.result.createObjectStore("memes"); q.onerror = () => no(q.error); q.onsuccess = () => { const r = fn(q.result.transaction("memes", "readwrite").objectStore("memes")); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error) } });
 const keep = async fn => { try { return await idb(fn) } catch { return null } };
-function setOwn(blob) {
-  if (own) { URL.revokeObjectURL(own.src); own.remove(); own = null }
-  if (blob) {
-    own = document.createElement(blob.type.startsWith("video") ? "video" : "img");
-    own.id = "own"; own.hidden = true; own.src = URL.createObjectURL(blob); own.alt = "Your meme";
-    if (own.tagName === "VIDEO") { own.loop = own.playsInline = true; own.muted = !soundOn }
-    own.onerror = () => { setOwn(null); keep(s => s.delete("six-seven")); hint("That file can't be shown here. Try a JPG, PNG, GIF or MP4.", 5000) };
-    canvas.after(own);
-  }
-  $("clear").hidden = !blob; $("pickText").textContent = blob ? "Change my meme" : "Use my own meme";
+function hideOwn() { if (own) { own.pause?.(); URL.revokeObjectURL(own.src); own.remove(); own = null } }
+function showOwn(id) {
+  hideOwn(); const blob = mine.get(id); if (!blob) return;
+  own = document.createElement(blob.type.startsWith("video") ? "video" : "img"); own.id = "own"; own.alt = "Your meme"; own.src = URL.createObjectURL(blob);
+  if (own.tagName === "VIDEO") { own.loop = own.playsInline = true; own.muted = !soundOn; own.play().catch(() => {}) }
+  own.onerror = hideOwn; canvas.after(own);
 }
-$("file").onchange = e => { const f = e.target.files[0]; if (f) { setOwn(f); keep(s => s.put(f, "six-seven")); hint("Got it. Do the move to see it.", 3000) } e.target.value = "" };
-$("clear").onclick = () => { setOwn(null); keep(s => s.delete("six-seven")) };
-keep(s => s.get("six-seven")).then(b => b && !own && setOwn(b));
+
+/* ---- list of moves ---- */
+let off = new Set(); try { off = new Set(JSON.parse(store.get("off") || "[]")) } catch {}
+$("cards").innerHTML = Object.keys(FIGURES).map(id => MEMES.find(m => m.id === id)).map(m => `<article id="m-${m.id}"><svg viewBox="${figureBox(m.id)}" style="background:${m.c[0]}" aria-hidden="true"></svg><div class="b"><h3>${m.name}</h3><p>${m.how}</p><div class="q"><button data-on="${m.id}"></button><label class="btn"><span></span><input type="file" id="f-${m.id}" data-pick="${m.id}" accept="image/*,video/*"></label><button data-drop="${m.id}">Remove picture</button></div></div></article>`).join("");
+function paintCard(id) {
+  const c = $("m-" + id), on = !off.has(id), b = c.querySelector("[data-on]"); c.className = on ? "" : "off";
+  b.textContent = on ? "On" : "Off"; b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", `${MEMES.find(m => m.id === id).name} on or off`);
+  c.querySelector("label span").textContent = mine.has(id) ? "Change picture" : "Add my picture"; c.querySelector("[data-drop]").hidden = !mine.has(id);
+}
+$("cards").addEventListener("click", e => {
+  const { on, drop } = e.target.dataset;
+  if (on) { off.has(on) ? off.delete(on) : off.add(on); store.set("off", JSON.stringify([...off])); paintCard(on) }
+  if (drop) { mine.delete(drop); keep(s => s.delete(key(drop))); paintCard(drop) }
+});
+$("cards").addEventListener("change", e => {
+  const id = e.target.dataset.pick, f = e.target.files[0]; if (!id || !f) return; e.target.value = "";
+  const label = $("m-" + id).querySelector("label span");
+  if (!/^(image|video)\//.test(f.type)) { label.textContent = "Not a picture or video"; return }
+  mine.set(id, f); keep(s => s.put(f, key(id))); paintCard(id);
+});
+for (const m of MEMES) { paintCard(m.id); keep(s => s.get(key(m.id))).then(b => { if (b && !mine.has(m.id)) { mine.set(m.id, b); paintCard(m.id) } }) }
+const drawCards = t => { for (const m of MEMES) $("m-" + m.id).querySelector("svg").innerHTML = figure(m.id, t / (FIGURES[m.id].ms * 1.3)) };
+let cardT = 0;
+function animateCards(t) { if (!$("list").open) return; if (!calm && t - cardT > 40) { cardT = t; drawCards(t) } requestAnimationFrame(animateCards) }
+const openList = () => { drawCards(0); $("list").showModal(); $("list").scrollTop = 0; requestAnimationFrame(animateCards) };
+$("all").onclick = $("all2").onclick = openList; $("close").onclick = () => $("list").close();
 
 /* ---- drawing ---- */
-const bits = []; let startedAt = 0, swingAt = 0, flip = 0;
+const bits = []; let startedAt = 0, swingAt = 0, flip = 0, nope = null;
 const at = { l: null, r: null };
+// cartoon stickers: a few frames of each figure as pictures, so they also end up in the photos
+const stickers = {};
+function sticker(id) {
+  return stickers[id] ||= Array.from({ length: 8 }, (_, i) => { const n = FIGURES[id].p.length, im = new Image(), box = figureBox(id), [, , w, h] = box.split(" ");
+    im.src = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" width="${w * 2}" height="${h * 2}">${figure(id, i / 8 * n)}</svg>`); return im });
+}
 function big(text, x, y, size, fill, rot = 0) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = `${size}px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
   ctx.strokeStyle = INK; ctx.lineWidth = size * .2; ctx.strokeText(text, 0, 0);
   ctx.strokeStyle = "#fff"; ctx.lineWidth = size * .09; ctx.strokeText(text, 0, 0);
   ctx.fillStyle = fill; ctx.fillText(text, 0, 0); ctx.restore();
 }
-function drawVideo() { const { width: W, height: H } = canvas; ctx.save(); ctx.translate(W, 0); ctx.scale(-1, 1); ctx.drawImage(video, 0, 0, W, H); ctx.restore() }
-function drawMeme(now, s) {
-  const W = canvas.width, H = canvas.height, age = now - startedAt, pop = calm ? 1 : 1 + .7 * Math.exp(-age / 90) * Math.cos(age / 45);
-  const beat = calm ? 0 : Math.exp(-(now - swingAt) / 120);
+const fit = (text, size, max) => { ctx.font = `${size}px ${FONT}`; return Math.min(size, size * max / ctx.measureText(text).width) };
+function drawVideo(c = ctx) { const { width: W, height: H } = canvas; c.save(); c.translate(W, 0); c.scale(-1, 1); c.drawImage(video, 0, 0, W, H); c.restore() }
+function rays(now, [a, b]) {
   // sunburst from behind the person, kept to the edges so the face stays clear
-  ctx.save(); ctx.translate(W / 2, H * .55); if (!calm) ctx.rotate(now / 2500);
-  for (let i = 0; i < 14; i++) {
-    const a = i * Math.PI / 7; ctx.beginPath(); ctx.fillStyle = i % 2 ? "rgba(255,210,31,.62)" : "rgba(242,102,27,.62)";
-    ctx.arc(0, 0, W, a, a + Math.PI / 7); ctx.arc(0, 0, H * .52, a + Math.PI / 7, a, true); ctx.fill();
-  }
+  const W = canvas.width, H = canvas.height; ctx.save(); ctx.globalAlpha = .62; ctx.translate(W / 2, H * .55); if (!calm) ctx.rotate(now / 2500);
+  for (let i = 0; i < 14; i++) { const q = i * Math.PI / 7; ctx.beginPath(); ctx.fillStyle = i % 2 ? a : b; ctx.arc(0, 0, W, q, q + Math.PI / 7); ctx.arc(0, 0, H * .52, q + Math.PI / 7, q, true); ctx.fill() }
   ctx.restore();
+}
+// things worn on the face, placed by the eyes and ears
+function wear(kind, b) {
+  if (!b) return; const H = canvas.height, { l, r } = b, w = Math.hypot(r.ear.x - l.ear.x, r.ear.y - l.ear.y) * H, c = mid(l.eye, r.eye);
+  if (w < H * .02) return;
+  ctx.save(); ctx.translate(c.x * H, c.y * H); ctx.rotate(Math.atan2(r.eye.y - l.eye.y, r.eye.x - l.eye.x)); ctx.scale(w / 100, w / 100); ctx.lineWidth = 7; ctx.lineJoin = ctx.lineCap = "round"; ctx.strokeStyle = ctx.fillStyle = INK;
+  if (kind === "glasses") { for (const x of [-46, 6]) { ctx.beginPath(); ctx.roundRect(x, -18, 40, 36, 7); ctx.fillStyle = "rgba(255,255,255,.25)"; ctx.fill(); ctx.stroke() } ctx.beginPath(); ctx.moveTo(-6, -2); ctx.lineTo(6, -2); ctx.stroke() }
+  if (kind === "shades") { ctx.beginPath(); ctx.roundRect(-52, -16, 48, 34, [4, 4, 18, 18]); ctx.roundRect(4, -16, 48, 34, [4, 4, 18, 18]); ctx.rect(-52, -16, 104, 9); ctx.fill() }
+  if (kind === "ears") for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * 60, -45); ctx.lineTo(s * 52, -120); ctx.lineTo(s * 8, -76); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(s * 50, -64); ctx.lineTo(s * 46, -98); ctx.lineTo(s * 24, -76); ctx.closePath(); ctx.fillStyle = "#ff8fc7"; ctx.fill(); ctx.fillStyle = INK }
+  ctx.restore();
+}
+function drawSix(now, pop, beat, s) {
+  const W = canvas.width, H = canvas.height;
   for (const b of bits) big(b.n, b.x * W, b.y * H, H * .07, b.n === "6" ? SIX : SEVEN, b.a);
   // the numbers ride on the hands
   const size = H * .36 * pop, place = (key, hand, x0) => {
@@ -167,9 +223,36 @@ function drawMeme(now, s) {
     p.x += (tx - p.x) * .5; p.y += (ty - p.y) * .5;
     return [Math.min(W - H * .16, Math.max(H * .16, p.x)), Math.min(H * .7, Math.max(H * .25, p.y))];
   };
-  big("6", ...place("l", s.left, W * .2), size, SIX, -.12); big("7", ...place("r", s.right, W * .8), size, SEVEN, .12);
+  big("6", ...place("l", s?.left, W * .2), size, SIX, -.12); big("7", ...place("r", s?.right, W * .8), size, SEVEN, .12);
   const t = H * .13 * (1 + .18 * beat);
   big("SIX", W / 2 - H * .25, H * .88 - (flip ? 0 : beat * H * .05), t, SIX, -.04); big("SEVEN", W / 2 + H * .2, H * .88 - (flip ? beat * H * .05 : 0), t, SEVEN, .04);
+}
+function drawDrake(pop) {
+  // the no moment, frozen, next to the live yes
+  const W = canvas.width, H = canvas.height, half = W / 2;
+  const live = document.createElement("canvas"); live.width = W; live.height = H; drawVideo(live.getContext("2d"));
+  ctx.drawImage(live, W / 4, 0, half, H, half, 0, half, H); ctx.drawImage(nope, W / 4, 0, half, H, 0, 0, half, H);
+  ctx.fillStyle = "rgba(230,57,70,.28)"; ctx.fillRect(0, 0, half, H); ctx.fillStyle = "rgba(31,163,92,.18)"; ctx.fillRect(half, 0, half, H);
+  ctx.fillStyle = "#fff"; ctx.fillRect(half - 5, 0, 10, H);
+  big("NO", W / 4, H * .86, H * .2, "#e63946", -.06); big("YES", W * .75, H * .86, H * .2 * pop, "#4bd38a", .06);
+}
+function drawMeme(now, meme, info, body) {
+  const W = canvas.width, H = canvas.height, age = now - startedAt, pop = calm ? 1 : 1 + .7 * Math.exp(-age / 90) * Math.cos(age / 45), beat = calm ? 0 : Math.exp(-(now - swingAt) / 120);
+  if (meme.fx === "drake" && nope) return drawDrake(pop);
+  if (meme.fx === "cinema" || meme.fx === "gray") {
+    ctx.save(); ctx.globalCompositeOperation = "saturation"; ctx.fillStyle = "#808080"; ctx.fillRect(0, 0, W, H); ctx.restore();
+    if (meme.fx === "cinema") { ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H * .1); ctx.fillRect(0, H * .8, W, H * .2); const t = fit(meme.cap, H * .13, W * .9); ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(meme.cap, W / 2, H * .9); return }
+  } else rays(now, meme.c);
+  if (meme.wear) wear(meme.wear, body);
+  if (meme.fx === "67") drawSix(now, pop, beat, info);
+  else {
+    if (!mine.has(meme.id)) { // cartoon sticker, top left
+      const fr = sticker(meme.id), im = fr[calm ? 0 : (now / (FIGURES[meme.id].ms * 1.3 * FIGURES[meme.id].p.length) * 8 | 0) % 8], h = H * .34, w = im.naturalWidth ? h * im.naturalWidth / im.naturalHeight : 0;
+      if (w) { ctx.save(); ctx.translate(H * .05 + w / 2, H * .05 + h / 2); ctx.rotate(-.05); ctx.scale(pop, pop); ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, H * .025); ctx.fillStyle = meme.c[0]; ctx.strokeStyle = "#fff"; ctx.lineWidth = H * .02; ctx.stroke(); ctx.fill(); ctx.clip(); ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore() }
+    }
+    const wob = calm || !meme.shake ? 0 : Math.sin(now / 70) * .03;
+    big(meme.cap, W / 2, H * .87, fit(meme.cap, H * .17, W * .84) * pop, SIX, wob);
+  }
   if (!calm && age < 160) { ctx.fillStyle = `rgba(255,255,255,${.8 * (1 - age / 160)})`; ctx.fillRect(0, 0, W, H) }
 }
 function stepBits(dt) { for (let i = bits.length; i--;) { const b = bits[i]; b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 1.6 * dt; b.a += b.va * dt; if (b.y > 1.15) bits.splice(i, 1) } }
@@ -178,14 +261,14 @@ function burst(n) { if (!calm) while (n--) bits.push({ n: Math.random() < .5 ? "
 /* ---- photos ---- */
 let downloads = null;
 window.claude?.use?.("downloads").then(d => downloads = d).catch(() => {});
-function snap() {
+function snap(meme) {
   const c = document.createElement("canvas"), W = c.width = canvas.width, H = c.height = canvas.height, g = c.getContext("2d");
   g.drawImage(canvas, 0, 0);
-  if (own) { const w = own.videoWidth || own.naturalWidth, h = own.videoHeight || own.naturalHeight; if (w) { const k = Math.min(W * .46 / w, H * .62 / h); g.fillStyle = "#fff"; g.fillRect(W / 2 - w * k / 2 - 6, H * .42 - h * k / 2 - 6, w * k + 12, h * k + 12); g.drawImage(own, W / 2 - w * k / 2, H * .42 - h * k / 2, w * k, h * k) } }
+  if (own) { const w = own.videoWidth || own.naturalWidth, h = own.videoHeight || own.naturalHeight; if (w) { const k = Math.min(W * .34 / w, H * .6 / h); g.fillStyle = "#fff"; g.fillRect(W * .03, H * .1, w * k + 12, h * k + 12); g.drawImage(own, W * .03 + 6, H * .1 + 6, w * k, h * k) } }
   c.toBlob(blob => {
-    const b = document.createElement("button"), img = new Image(); img.src = URL.createObjectURL(blob); img.alt = "Save this 6-7 photo"; b.title = "Save photo"; b.append(img);
+    const b = document.createElement("button"), img = new Image(); img.src = URL.createObjectURL(blob); img.alt = `Save this ${meme.name} photo`; b.title = "Save photo"; b.append(img);
     b.onclick = async () => {
-      const filename = `six-seven-${Date.now()}.jpg`;
+      const filename = `${meme.id}-${Date.now()}.jpg`;
       if (packed()) { const a = document.createElement("a"); a.href = img.src; a.download = filename; a.click(); return }
       if (!downloads) return hint("Saving isn't available in this window.", 3000);
       try { await downloads.save({ filename, data: blob }) } catch { hint("Photo not saved.", 2500) }
@@ -196,14 +279,25 @@ function snap() {
 }
 
 /* ---- running ---- */
-const detector = new SixSevenDetector();
+const engine = new MemeEngine(id => !off.has(id));
 const say = t => $("msg").textContent = t;
-let hintUntil = 0, stream = null, raf = 0, lastTime = -1, prev = 0, state = {}, seen = 0, snapAt = 0;
+let hintUntil = 0, stream = null, raf = 0, lastTime = -1, prev = 0, state = {}, person = null, snapAt = 0, cost = 0, turn = 0, raw = {}, look = null, lookAt = 0;
 function hint(t, ms = 0) { const now = performance.now(); if (!ms && now < hintUntil) return; if (ms) hintUntil = now + ms; if ($("hint").textContent !== t) $("hint").textContent = t; $("hint").hidden = !t }
-// palm centre and palm length from the 21 hand points, mirrored, in units of frame height
-function toHand(p, aspect) {
-  const d = (a, b) => Math.hypot((p[a].x - p[b].x) * aspect, p[a].y - p[b].y);
-  return { x: (1 - (p[0].x + p[9].x) / 2) * aspect, y: (p[0].y + p[9].y) / 2, size: Math.max(d(0, 9), d(5, 17) * 1.2, .02) };
+// blendshapes -> how far the eyes look up and to the side, 0 to 1
+function readLook(res) {
+  const c = res.faceBlendshapes[0]?.categories; if (!c) return null; const v = Object.fromEntries(c.map(q => [q.categoryName, q.score]));
+  return { up: (v.eyeLookUpLeft + v.eyeLookUpRight) / 2, side: Math.max(v.eyeLookInLeft + v.eyeLookOutRight, v.eyeLookOutLeft + v.eyeLookInRight) / 2 };
+}
+function see(now) {
+  // on a slow computer look at hands and body in turn instead of both every time
+  const t0 = performance.now(), slow = cost > 28; turn ^= 1;
+  if (!slow || turn || !raw.hands) raw.hands = track.hands.detectForVideo(video, now);
+  if (!slow || !turn || !raw.pose) raw.pose = track.pose.detectForVideo(video, now);
+  const f = readFrame(raw, video.videoWidth / video.videoHeight);
+  if (fingerAtMouth(f)) { look = readLook(track.face.detectForVideo(video, now)); lookAt = now }
+  f.look = now - lookAt < 250 ? look : null;
+  cost += ((performance.now() - t0) * (slow ? 2 : 1) - cost) * .1;
+  return f;
 }
 function frame() {
   raf = requestAnimationFrame(frame);
@@ -211,24 +305,22 @@ function frame() {
   const now = performance.now(), dt = Math.min(.1, (now - prev) / 1000);
   if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) { canvas.width = video.videoWidth; canvas.height = video.videoHeight }
   if (video.currentTime !== lastTime) {
-    lastTime = video.currentTime;
-    const hands = tracker.detectForVideo(video, now).landmarks.map(p => toHand(p, video.videoWidth / video.videoHeight));
-    seen = hands.length;
-    state = detector.feed(hands, now);
-    if (state.swung) {
-      flip = state.up === "right" ? 1 : 0; swingAt = now;
-      if (state.active) { note(flip ? 587 : 392, .16); note(flip ? 98 : 73, .2, .5, "sine"); burst(3) } else note(flip ? 440 : 330, .06, .08);
+    lastTime = video.currentTime; person = see(now); state = engine.feed(person, now);
+    const { meme, near, six } = state;
+    if (state.shared.drake) { nope = document.createElement("canvas"); nope.width = canvas.width; nope.height = canvas.height; drawVideo(nope.getContext("2d")) }
+    if (six?.swung) {
+      flip = six.up === "right" ? 1 : 0; swingAt = now;
+      if (meme?.id === "67") { note(flip ? 587 : 392, .16); note(flip ? 98 : 73, .2, .5, "sine"); burst(3) } else if (!meme && six.p > .3) note(flip ? 440 : 330, .06, .08);
     }
-    if (state.started) { startedAt = now; at.l = at.r = null; snapAt = now + 700; shout(); burst(14); if (own?.play) { own.currentTime = 0; own.play().catch(() => {}) } }
-    if (state.ended) own?.pause?.();
-    if (own) own.hidden = !state.active;
-    [...$("meter").children].forEach((e, i) => e.classList.toggle("on", state.active || i < state.count));
-    hint(state.active ? "" : state.count > 1 ? "Keep going" : seen >= 2 ? "Now one up, one down, and swap" : seen ? "Show both hands" : "Hold both hands in view");
+    if (state.started) { startedAt = now; at.l = at.r = null; snapAt = now + 700; shout(meme); showOwn(meme.id); if (meme.id === "67") burst(14) }
+    if (state.ended) { hideOwn(); bits.length = 0 }
+    $("near").textContent = meme ? meme.name : near ? near.meme.name : "Act out a meme"; $("fill").style.width = (meme ? 100 : near ? near.p * 100 : 0) + "%";
+    hint(meme ? "" : near?.meme.id === "drake" && near.p >= .5 ? "Now point for yes" : person.body || person.hands.length ? "" : "Step into view");
   }
   stepBits(dt); prev = now;
   drawVideo();
-  if (state.active) drawMeme(now, state);
-  if (snapAt && now > snapAt) { snapAt = 0; if (state.active) snap() }
+  if (state.meme) drawMeme(now, state.meme, state.info, person.body);
+  if (snapAt && now > snapAt) { snapAt = 0; if (state.meme) snap(state.meme) }
 }
 async function start() {
   $("start").disabled = true;
@@ -239,20 +331,20 @@ async function start() {
     stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: "user" } });
     store.set("starting", 0);
     video.srcObject = stream; await video.play();
-    say("Loading hand tracking"); document.fonts?.load(`40px ${FONT}`, "67");
-    await loadTracker();
+    say("Loading tracking"); document.fonts?.load(`40px ${FONT}`, "67");
+    await loadTrackers();
     if (!stream) return;
-    detector.reset(); state = {}; $("intro").hidden = true; canvas.hidden = $("bar").hidden = false; prev = performance.now(); lastTime = -1; frame();
+    engine.reset(); state = {}; person = null; raw = {}; nope = null; $("intro").hidden = true; canvas.hidden = $("bar").hidden = false; prev = performance.now(); lastTime = -1; frame();
     say("Video stays on this computer. Nothing is uploaded.");
   } catch (e) {
     console.error(e); halt();
-    say({ NotAllowedError: "The camera is blocked here. Allow it, or open this page in Chrome or Edge.", NotFoundError: "No camera found. Plug one in and try again.", NotReadableError: "Another app is using the camera. Close it and try again." }[e.name] || "Hand tracking didn't load. Check your connection and try again.");
+    say({ NotAllowedError: "The camera is blocked here. Allow it, or open this page in Chrome or Edge.", NotFoundError: "No camera found. Plug one in and try again.", NotReadableError: "Another app is using the camera. Close it and try again." }[e.name] || "Tracking didn't load. Check your connection and try again.");
   }
   $("start").disabled = false;
 }
 function halt() {
   cancelAnimationFrame(raf); stream?.getTracks().forEach(t => t.stop()); stream = null; video.srcObject = null; bits.length = 0; snapAt = 0;
-  if (own) { own.hidden = true; own.pause?.() } window.speechSynthesis?.cancel();
+  hideOwn(); window.speechSynthesis?.cancel();
   $("intro").hidden = false; canvas.hidden = $("bar").hidden = $("hint").hidden = true;
 }
 const showSound = () => { $("sound").textContent = soundOn ? "Sound on" : "Sound off"; $("sound").setAttribute("aria-pressed", soundOn) };

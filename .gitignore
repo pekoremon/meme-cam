@@ -3,7 +3,8 @@
 *.key
 *.pem
 # photos saved from the camera
-six-seven-*.jpg
+*.jpg
+*.jpeg
 node_modules/
 .DS_Store
 Thumbs.db

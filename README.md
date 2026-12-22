@@ -1,26 +1,31 @@
 # Meme camera
 
-Move both hands up and down in turn, like you are weighing two things, and the 6-7 meme lands on your hands.
+Act out a meme in front of your webcam and it lands on you, with a caption, a cartoon and sound.
+
+It knows 18 moves: 6-7, Absolute cinema, Bye bye shh, Thinking monkey, Erm actually, Roll Safe, Dab, T-pose, Leo pointing, Drake no / yes, Khaby Lame, Black cat clapping, Disappointed fan, Floss, Griddy, Gangnam Style, Siuuu and Chill guy.
 
 ## Use it
 
 Open `meme-camera.html` in Chrome or Edge, press **Start camera** and allow the camera. That one file holds everything.
 
-- After four steady swings, a big 6 and 7 stick to your hands, with sound, until you stop.
-- Each time, it takes a photo. Click a photo to save it.
-- **Use my own meme** shows your own picture, GIF or video when you do the move.
+- **All moves** shows how to do each one. There you can turn a meme off, or add your own picture, GIF or video to it.
+- The bar at the bottom left fills up as a move is recognised.
+- Each meme takes a photo. Click a photo to save it.
+- For whole-body moves, stand back until your arms and waist are in view.
 
 The video is processed on your computer and is never uploaded. The page loads its fonts from Google Fonts, and works without them.
 
 ## Change it
 
-- `src/detector.js` decides what counts as the move. The numbers at the top set how big, fast and steady it must be.
+- `src/memes.js` has every meme: its rule, caption, colours and sound. Add a new one there, and its cartoon in `src/figures.js`.
+- `src/detector.js` is the rule for 6-7.
+- `src/features.js` turns the tracking results into a simple description of the person.
 - `src/index.html` is the page: camera, drawing, sound and photos.
 - `node build-single-file.mjs` rebuilds `meme-camera.html` from `src/`.
-- `node test-detector.js` checks the detector with simulated movements.
+- `node test-memes.js` and `node test-detector.js` act out the moves with a simulated person.
 
 To run `src/` directly, serve it from a local web server, for example `npx serve src`.
 
 ## Credits
 
-Hand tracking is [MediaPipe Tasks Vision](https://www.npmjs.com/package/@mediapipe/tasks-vision) 1.5.0 and its hand landmark model, by Google, under the Apache License 2.0 (`src/MEDIAPIPE-LICENSE.txt`).
+Hand tracking is [MediaPipe Tasks Vision](https://www.npmjs.com/package/@mediapipe/tasks-vision) 1.5.0 and its hand, pose and face landmark models, by Google, under the Apache License 2.0 (`src/MEDIAPIPE-LICENSE.txt`).
