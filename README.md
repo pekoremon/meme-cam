@@ -8,7 +8,7 @@ It knows 18 moves: 6-7, Absolute cinema, Bye bye shh, Thinking monkey, Erm actua
 
 Open `meme-camera.html` in Chrome or Edge, press **Start camera** and allow the camera. That one file holds everything.
 
-- **All moves** shows how to do each one. There you can turn a meme off, or add your own picture, GIF or video to it.
+- **All moves** shows how to do each one. There you can turn a meme off, or add a real meme (GIF, picture or video) to use instead of the cartoon. It is saved in your browser only.
 - The bar at the bottom left fills up as a move is recognised.
 - Each meme takes a photo. Click a photo to save it.
 - For whole-body moves, stand back until your arms and waist are in view.

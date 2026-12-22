@@ -2,9 +2,15 @@
 .env*
 *.key
 *.pem
-# photos saved from the camera
+# photos saved from the camera, and real meme files
 *.jpg
 *.jpeg
+*.png
+*.gif
+*.webp
+*.mp4
+*.webm
+*.mov
 node_modules/
 .DS_Store
 Thumbs.db
