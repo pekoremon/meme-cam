@@ -1,28 +1,26 @@
 # Meme camera
 
-A webcam page that spots meme gestures and puts the meme on screen. The first one is **6-7**: hold both hands in view and move them up and down in turn.
+Move both hands up and down in turn, like you are weighing two things, and the 6-7 meme lands on your hands.
 
-## Try it
+## Use it
 
-Download `meme-camera.html`, open it in Chrome or Edge, press **Start camera**, and allow the camera.
+Open `meme-camera.html` in Chrome or Edge, press **Start camera** and allow the camera. That one file holds everything.
 
-The camera video is processed in your browser and is not uploaded. The page loads its fonts from Google Fonts.
+- After four steady swings, a big 6 and 7 stick to your hands, with sound, until you stop.
+- Each time, it takes a photo. Click a photo to save it.
+- **Use my own meme** shows your own picture, GIF or video when you do the move.
 
-## Files
+The video is processed on your computer and is never uploaded. The page loads its fonts from Google Fonts, and works without them.
 
-- `src/index.html`: the page, drawing, sound and photos
-- `src/detector.js`: recognises the 6-7 move
-- `src/` other files: MediaPipe hand tracking
-- `build-single-file.mjs`: packs `src/` into `meme-camera.html`
-- `test-detector.js`: tests the detector with simulated movements
+## Change it
 
-With Node.js installed:
+- `src/detector.js` decides what counts as the move. The numbers at the top set how big, fast and steady it must be.
+- `src/index.html` is the page: camera, drawing, sound and photos.
+- `node build-single-file.mjs` rebuilds `meme-camera.html` from `src/`.
+- `node test-detector.js` checks the detector with simulated movements.
 
-```
-node test-detector.js
-node build-single-file.mjs
-```
+To run `src/` directly, serve it from a local web server, for example `npx serve src`.
 
-## Third-party code
+## Credits
 
-Hand tracking uses [MediaPipe](https://github.com/google-ai-edge/mediapipe) by Google, under the Apache License 2.0 (see `LICENSE-mediapipe.txt`). It covers `vision_bundle.mjs`, `vision_wasm_internal.js`, `vision_wasm_internal.wasm` and `hand_landmarker.task`, which are also packed inside `meme-camera.html`.
+Hand tracking is [MediaPipe Tasks Vision](https://www.npmjs.com/package/@mediapipe/tasks-vision) 1.5.0 and its hand landmark model, by Google, under the Apache License 2.0 (`src/MEDIAPIPE-LICENSE.txt`).

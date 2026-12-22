@@ -230,11 +230,11 @@ function drawMeme(now, s) {
   const size = H * .36 * pop, place = (key, hand, x0) => {
     const tx = hand ? hand.x * H : x0, ty = hand ? (hand.y - hand.size * 1.1) * H : H / 2, p = at[key] ||= { x: tx, y: ty };
     p.x += (tx - p.x) * .5; p.y += (ty - p.y) * .5;
-    return [Math.min(W - H * .16, Math.max(H * .16, p.x)), Math.min(H * .7, Math.max(H * .2, p.y))];
+    return [Math.min(W - H * .16, Math.max(H * .16, p.x)), Math.min(H * .7, Math.max(H * .25, p.y))];
   };
   big("6", ...place("l", s.left, W * .2), size, SIX, -.12); big("7", ...place("r", s.right, W * .8), size, SEVEN, .12);
   const t = H * .13 * (1 + .18 * beat);
-  big("SIX", W / 2 - H * .28, H * .88 - (flip ? 0 : beat * H * .05), t, SIX, -.04); big("SEVEN", W / 2 + H * .2, H * .88 - (flip ? beat * H * .05 : 0), t, SEVEN, .04);
+  big("SIX", W / 2 - H * .25, H * .88 - (flip ? 0 : beat * H * .05), t, SIX, -.04); big("SEVEN", W / 2 + H * .2, H * .88 - (flip ? beat * H * .05 : 0), t, SEVEN, .04);
   if (!calm && age < 160) { ctx.fillStyle = `rgba(255,255,255,${.8 * (1 - age / 160)})`; ctx.fillRect(0, 0, W, H) }
 }
 function stepBits(dt) { for (let i = bits.length; i--;) { const b = bits[i]; b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 1.6 * dt; b.a += b.va * dt; if (b.y > 1.15) bits.splice(i, 1) } }
