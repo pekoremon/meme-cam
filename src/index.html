@@ -23,8 +23,9 @@ button:disabled{opacity:.6;cursor:default}
 #start{font-size:20px;min-height:58px;padding:0 30px;background:var(--ink);color:#fff}#start:hover:enabled{background:#3a2a20}
 #msg{min-height:1.5em;font-weight:700}
 #view{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--ink)}
-#own{position:absolute;object-fit:contain;background:var(--ink)}
-#cards article.over{outline:5px solid var(--six)}#cards a{color:inherit;font-size:15px}
+#own,.clip{position:absolute;border:0;object-fit:contain;background:var(--ink)}
+#cards article.over{outline:5px solid var(--six)}#cards small{font-size:14px;font-weight:700}
+.clip{visibility:hidden}.clip.warm{visibility:visible}.clip.on{visibility:visible;z-index:1}#shots,#hint{z-index:2}
 #hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:700;text-align:center;width:max-content;max-width:calc(100% - 24px)}
 #shots{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px}
 #shots button{padding:4px;min-height:0;border-radius:8px;overflow:hidden}
@@ -68,7 +69,7 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
   <button id="sound" aria-pressed="true">Sound on</button>
   <button id="stop">Stop camera</button>
 </footer>
-<dialog id="list" aria-labelledby="listT"><header><h2 id="listT">All moves</h2><button id="close">Close</button></header><p style="margin:14px 18px 0">To use a real meme, save its GIF, picture or video, then drop the file on its card or press Add real meme. It stays in this browser.</p><div id="cards"></div></dialog>
+<dialog id="list" aria-labelledby="listT"><header><h2 id="listT">All moves</h2><button id="close">Close</button></header><p style="margin:14px 18px 0">The real memes play from GIPHY, so they need internet. Without it you get the cartoons. To use your own GIF, picture or video, drop it on a card.</p><div id="cards"></div></dialog>
 <script src="features.js"></script>
 <script src="detector.js"></script>
 <script src="figures.js"></script>
@@ -157,18 +158,36 @@ function showOwn(id) {
 }
 // the real meme fills the right half of the picture
 function layOwn() {
-  if (!own) return; const { width: W, height: H } = canvas, w = $("stage").clientWidth, h = $("stage").clientHeight, k = Math.min(w / W, h / H);
-  Object.assign(own.style, { left: w / 2 + "px", top: (h - H * k) / 2 + "px", width: W * k / 2 + "px", height: H * k + "px" });
+  const { width: W, height: H } = canvas, w = $("stage").clientWidth, h = $("stage").clientHeight, k = Math.min(w / W, h / H);
+  for (const e of document.querySelectorAll("#own,.clip")) Object.assign(e.style, { left: w / 2 + "px", top: (h - H * k) / 2 + "px", width: W * k / 2 + "px", height: H * k + "px" });
 }
 addEventListener("resize", layOwn);
 
+/* ---- real memes from GIPHY, in GIPHY's own player: loaded quietly while the camera runs, so they are ready ---- */
+const clips = new Map(); let clip = null;
+function loadClips() {
+  // no other sites inside claude.ai, and nothing without internet: the cartoons are used then
+  if (window.claude || clips.size) return;
+  const probe = new Image(); probe.onload = () => {
+    MEMES.filter(m => m.gif).forEach((m, i) => setTimeout(() => {
+      const f = document.createElement("iframe"); f.className = "clip warm"; f.title = m.name; f.tabIndex = -1; f.src = "https://giphy.com/embed/" + m.gif;
+      canvas.before(f); clips.set(m.id, f); f.dataset.at = performance.now(); layOwn();
+      // GIPHY fades each meme in the first time it is on screen. Let that happen behind the camera picture, then pause it
+      setTimeout(() => f.classList.remove("warm"), 7000);
+    }, i * 400));
+  };
+  probe.src = "https://giphy.com/favicon.ico?" + Date.now();
+}
+function showClip(id) { const f = clips.get(id); if (!f || !navigator.onLine || performance.now() - f.dataset.at < 1500) return; clip = f; layOwn(); f.classList.add("on") }
+function hideClip() { clip?.classList.remove("on"); clip = null }
+
 /* ---- list of moves ---- */
 let off = new Set(); try { off = new Set(JSON.parse(store.get("off") || "[]")) } catch {}
-$("cards").innerHTML = Object.keys(FIGURES).map(id => MEMES.find(m => m.id === id)).map(m => `<article id="m-${m.id}"><svg viewBox="${figureBox(m.id)}" style="background:${m.c[0]}" aria-hidden="true"></svg><div class="b"><h3>${m.name}</h3><p>${m.how}</p><a href="${m.link}" target="_blank" rel="noopener">Find the real meme</a><div class="q"><button data-on="${m.id}"></button><label class="btn"><span></span><input type="file" id="f-${m.id}" data-pick="${m.id}" accept="image/*,video/*"></label><button data-drop="${m.id}">Remove it</button></div></div></article>`).join("");
+$("cards").innerHTML = Object.keys(FIGURES).map(id => MEMES.find(m => m.id === id)).map(m => `<article id="m-${m.id}"><svg viewBox="${figureBox(m.id)}" style="background:${m.c[0]}" aria-hidden="true"></svg><div class="b"><h3>${m.name}</h3><p>${m.how}</p><small>${m.gif ? "Shows the real meme" : "Shows the animation"}</small><div class="q"><button data-on="${m.id}"></button><label class="btn"><span></span><input type="file" id="f-${m.id}" data-pick="${m.id}" accept="image/*,video/*"></label><button data-drop="${m.id}">Remove it</button></div></div></article>`).join("");
 function paintCard(id) {
   const c = $("m-" + id), on = !off.has(id), b = c.querySelector("[data-on]"); c.className = on ? "" : "off";
   b.textContent = on ? "On" : "Off"; b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", `${MEMES.find(m => m.id === id).name} on or off`);
-  c.querySelector("label span").textContent = mine.has(id) ? "Change real meme" : "Add real meme"; c.querySelector("[data-drop]").hidden = !mine.has(id);
+  c.querySelector("label span").textContent = mine.has(id) ? "Change mine" : "Use my own"; c.querySelector("[data-drop]").hidden = !mine.has(id);
 }
 $("cards").addEventListener("click", e => {
   const { on, drop } = e.target.dataset;
@@ -249,9 +268,9 @@ function drawDrake(pop) {
   ctx.fillStyle = "#fff"; ctx.fillRect(half - 5, 0, 10, H);
   big("NO", W / 4, H * .86, H * .2, "#e63946", -.06); big("YES", W * .75, H * .86, H * .2 * pop, "#4bd38a", .06);
 }
-function drawMeme(now, meme, info, body) {
+function drawMeme(now, meme, info, body, cartoon) {
   const W = canvas.width, H = canvas.height, age = now - startedAt, pop = calm ? 1 : 1 + .7 * Math.exp(-age / 90) * Math.cos(age / 45), beat = calm ? 0 : Math.exp(-(now - swingAt) / 120);
-  if (own) { // you on the left, the real meme on the right, nothing else on top
+  if (own || clip && !cartoon) { // you on the left, the real meme on the right, nothing else on top
     const half = W / 2, x = Math.max(0, Math.min(half, (body ? body.chest.x * H : half) - half / 2)), live = document.createElement("canvas");
     live.width = W; live.height = H; drawVideo(live.getContext("2d"));
     ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H); ctx.drawImage(live, x, 0, half, H, 0, 0, half, H); return;
@@ -281,13 +300,15 @@ let downloads = null;
 window.claude?.use?.("downloads").then(d => downloads = d).catch(() => {});
 function snap(meme) {
   const c = document.createElement("canvas"), W = c.width = canvas.width, H = c.height = canvas.height, g = c.getContext("2d");
+  // a photo can't include GIPHY's player, so it gets the cartoon version
+  if (clip && !own) { drawVideo(); drawMeme(performance.now(), meme, state.info, person.body, true) }
   g.drawImage(canvas, 0, 0);
   if (own) { const w = own.videoWidth || own.naturalWidth, h = own.videoHeight || own.naturalHeight; if (w) { const k = Math.min(W / 2 / w, H / h); g.drawImage(own, W * .75 - w * k / 2, (H - h * k) / 2, w * k, h * k) } }
   c.toBlob(blob => {
     const b = document.createElement("button"), img = new Image(); img.src = URL.createObjectURL(blob); img.alt = `Save this ${meme.name} photo`; b.title = "Save photo"; b.append(img);
     b.onclick = async () => {
       const filename = `${meme.id}-${Date.now()}.jpg`;
-      if (packed()) { const a = document.createElement("a"); a.href = img.src; a.download = filename; a.click(); return }
+      if (!window.claude) { const a = document.createElement("a"); a.href = img.src; a.download = filename; a.click(); return }
       if (!downloads) return hint("Saving isn't available in this window.", 3000);
       try { await downloads.save({ filename, data: blob }) } catch { hint("Photo not saved.", 2500) }
     };
@@ -330,8 +351,8 @@ function frame() {
       flip = six.up === "right" ? 1 : 0; swingAt = now;
       if (meme?.id === "67") { note(flip ? 587 : 392, .16); note(flip ? 98 : 73, .2, .5, "sine"); burst(3) } else if (!meme && six.p > .3) note(flip ? 440 : 330, .06, .08);
     }
-    if (state.started) { startedAt = now; at.l = at.r = null; snapAt = now + 700; showOwn(meme.id); if (own?.tagName !== "VIDEO") shout(meme); if (meme.id === "67") burst(14) }
-    if (state.ended) { hideOwn(); bits.length = 0 }
+    if (state.started) { startedAt = now; at.l = at.r = null; snapAt = now + 700; showOwn(meme.id); if (!own) showClip(meme.id); if (own?.tagName !== "VIDEO") shout(meme); if (meme.id === "67") burst(14) }
+    if (state.ended) { hideOwn(); hideClip(); bits.length = 0 }
     $("near").textContent = meme ? meme.name : near ? near.meme.name : "Act out a meme"; $("fill").style.width = (meme ? 100 : near ? near.p * 100 : 0) + "%";
     hint(meme ? "" : near?.meme.id === "drake" && near.p >= .5 ? "Now point for yes" : person.body || person.hands.length ? "" : "Step into view");
   }
@@ -352,7 +373,7 @@ async function start() {
     say("Loading tracking"); document.fonts?.load(`40px ${FONT}`, "67");
     await loadTrackers();
     if (!stream) return;
-    engine.reset(); state = {}; person = null; raw = {}; nope = null; $("intro").hidden = true; canvas.hidden = $("bar").hidden = false; prev = performance.now(); lastTime = -1; frame();
+    engine.reset(); state = {}; person = null; raw = {}; nope = null; $("intro").hidden = true; canvas.hidden = $("bar").hidden = false; prev = performance.now(); lastTime = -1; frame(); loadClips(); MEMES.forEach(m => sticker(m.id));
     say("Video stays on this computer. Nothing is uploaded.");
   } catch (e) {
     console.error(e); halt();
@@ -362,7 +383,7 @@ async function start() {
 }
 function halt() {
   cancelAnimationFrame(raf); stream?.getTracks().forEach(t => t.stop()); stream = null; video.srcObject = null; bits.length = 0; snapAt = 0;
-  hideOwn(); window.speechSynthesis?.cancel();
+  hideOwn(); hideClip(); window.speechSynthesis?.cancel();
   $("intro").hidden = false; canvas.hidden = $("bar").hidden = $("hint").hidden = true;
 }
 const showSound = () => { $("sound").textContent = soundOn ? "Sound on" : "Sound off"; $("sound").setAttribute("aria-pressed", soundOn) };
