@@ -1,0 +1,9 @@
+# secrets
+.env*
+*.key
+*.pem
+# photos saved from the camera
+six-seven-*.jpg
+node_modules/
+.DS_Store
+Thumbs.db
